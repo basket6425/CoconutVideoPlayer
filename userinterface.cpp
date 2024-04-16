@@ -5,7 +5,7 @@
 
 void UserInterface::displaySeries(const std::vector<Serie*>& series) {
     for (const Serie* serie : series) {
-        std::cout << "ID: " << serie->getId() << ", Name: " << serie->getName() << ", URL: " << serie->getUrl() << std::endl;
+        std::cout << "SERIE:    id: " << serie->getId() << ", Name: " << serie->getName() << ", URL: " << serie->getUrl() << ", Number Seasons: "<< serie->getNumberSeasons() << std::endl;
     }
 }
 
@@ -20,10 +20,34 @@ void UserInterface::displayEpisodes(const std::vector<Episode*>& episodes) {
 
     // Afficher les épisodes triés
     for (const Episode* episode : sortedEpisodes) {
-        std::cout << "Serie ID: " << episode->getSerieId() << ", Title: " << episode->getTitle() << " , Url: " + episode->getUrl()<< ", Number: " << episode->getNumber() << std::endl;
+        std::cout << "Saison : " << episode->getSeasonNumber() << ", Title: " << episode->getTitle() << " , Url: " + episode->getUrl()<< ", Number: " << episode->getNumber() << std::endl;
     }
 }
 
+void UserInterface::displaySeasons(const std::vector<Season*>& seasons) {
+    // Créer une copie du vecteur des saisons pour ne pas modifier l'original
+    std::vector<Season*> sortedSeasons = seasons;
+
+    // Trier les saisons en fonction de leur numéro
+    std::sort(sortedSeasons.begin(), sortedSeasons.end(), [](const Season* a, const Season* b) {
+        return a->getNumber() < b->getNumber();
+    });
+
+    // Afficher les saisons triées
+    for (const Season* season : sortedSeasons) {
+        std::cout << "Name : " << season->getName() << ", Serie : " << season->getSerieName() << ", Url: " << season->getUrl() << ", Number of episodes : " << season->getNumberEpisodes() << std::endl;
+    }
+}
+
+void UserInterface::displayAllStructure(const std::vector<Serie*>& series){
+    for (const Serie* serie : series) {
+        std::cout << "SERIE::   id: " << serie->getId() << ", Name: " << serie->getName() << ", URL: " << serie->getUrl() << ", Number Seasons: "<< serie->getNumberSeasons() << std::endl;
+        for(const Season* season : serie->getSeasons()){
+            std::cout << "  SEASON::  Name : " << season->getName() << ", Serie : " << season->getSerieName() << ", Url: " << season->getUrl() << ", Number of episodes : " << season->getNumberEpisodes() << std::endl;
+            displayEpisodes(season->getEpisodes());
+        }
+    }
+}
 
 void UserInterface::watchEpisode(Episode* episode) {
     // implémenter la logique de lecture d'un épisode

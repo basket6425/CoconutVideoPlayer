@@ -7,8 +7,8 @@
 Serie::Serie(int id, std::string name, std::string url) : id(id), name(name), url(url) {}
 
 Serie::~Serie() {
-    for (Episode* episode : episodes) {
-        delete episode;
+    for (Season* season : seasons) {
+        delete season;
     }
 }
 
@@ -24,42 +24,53 @@ std::string Serie::getUrl() const {
     return url;
 }
 
-void Serie::loadEpisodes() {
-    QString episodesPath = QString::fromStdString(url);
-    QDir episodesDir(episodesPath);
+int Serie::getNumberSeasons() const{
+    return seasons.size();
+}
 
-    // Récupérer la liste des fichiers (les noms des épisodes)
-    QStringList episodeNames = episodesDir.entryList(QDir::Files | QDir::NoDotAndDotDot);
+void Serie::loadSeasons() {
+    QString seasonsPath = QString::fromStdString(url);
+    QDir seasonsDir(seasonsPath);
 
-    // Ajouter chaque épisode à la liste episodes
-    foreach (const QString &episodeName, episodeNames) {
-        QString episodeFilePath = episodesPath + "/" + episodeName;
-        // Créer un objet QFile pour le fichier épisode
-        QFile episodeFile(episodeFilePath);
-        if (!episodeFile.open(QIODevice::ReadOnly | QIODevice::Text)) {
-            // Gérer l'erreur si le fichier ne peut pas être ouvert
-            qDebug() << "Impossible d'ouvrir le fichier épisode :" << episodeFilePath;
-            continue; // Passe au prochain fichier
+    // Récupérer la liste des dossiers (les noms des saisons)
+    QStringList seasonNames = seasonsDir.entryList(QDir::Dirs | QDir::NoDotAndDotDot);
+
+    if (seasonNames.isEmpty()) {
+        // Aucun dossier de saison n'a été trouvé, donc on interprète cela comme une série qui a seulement une saison
+        Season *singleSeason = new Season(id,name, 1, "Saison 1", seasonsPath.toStdString());
+        seasons.push_back(singleSeason);
+        return; // On termine la méthode ici
+    }
+
+    // Ajouter chaque saison à la liste seasons si des dossiers de saison sont présents
+    foreach (const QString &seasonName, seasonNames) {
+        QString seasonFolderPath = seasonsPath + "/" + seasonName;
+        // Créer un objet QDir pour le dossier de la saison
+        QDir seasonDir(seasonFolderPath);
+        if (!seasonDir.exists()) {
+            qDebug() << "Le dossier de la saison n'existe pas :" << seasonFolderPath;
+            continue;
         }
-        // Découper le nom de l'épisode en numéro et titre
-        QStringList parts = episodeName.split('_');
+
+        // Découper le nom du dossier de la saison pour extraire le numéro de la saison
+        QStringList parts = seasonName.split(' ');
         if (parts.size() != 2) {
-            qDebug() << "Format de nom d'épisode invalide :" << episodeName;
-            continue; // Passe au prochain fichier
+            qDebug() << "Format de nom de dossier de saison invalide :" << seasonName;
+            continue;
         }
-        QString episodeNumber = parts[0];
-        QString episodeTitle = parts[1].split('.').first(); // Supprime l'extension du fichier
+        QString seasonNumber = parts[1]; // Le numéro de la saison qui suit après le ' '
 
-        // Créer l'objet Episode avec le numéro et le titre de l'épisode
-        Episode *episode = new Episode(id, episodeTitle.toStdString(), url+"/"+episodeName.toStdString(), episodeNumber.toInt());
-        //std::cout << "Numéro de l'épisode : " + episodeNumber << ", Titre de l'épisode :" << episodeTitle << std::endl;
-        episodes.push_back(episode);
+        // Créer l'objet Season avec le numéro et le titre de la saison
+        Season *season = new Season(id,name, seasonNumber.toInt(), seasonName.toStdString(), seasonFolderPath.toStdString());
+        seasons.push_back(season);
     }
 }
 
 
-const std::vector<Episode*>& Serie::getEpisodes() const {
-    return episodes;
+
+
+const std::vector<Season*>& Serie::getSeasons() const {
+    return seasons;
 }
 
 

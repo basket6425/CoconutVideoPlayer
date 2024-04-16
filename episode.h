@@ -5,14 +5,14 @@
 
 class Episode {
 private:
-    int serieId;
+    int seasonNumber;
     std::string title;
     std::string url;
     int number;
 
 public:
-    Episode(int serieId, std::string title, std::string url,int number);
-    int getSerieId() const;
+    Episode(int seasonNumber, std::string title, std::string url,int number);
+    int getSeasonNumber() const;
     std::string getTitle() const;
     int getNumber() const;
     std::string getUrl() const;

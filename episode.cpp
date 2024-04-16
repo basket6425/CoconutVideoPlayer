@@ -1,9 +1,9 @@
 #include "episode.h"
 
-Episode::Episode(int serieId, std::string title, std::string url, int number) : serieId(serieId), title(title), url(url), number(number) {}
+Episode::Episode(int seasonNumber, std::string title, std::string url, int number) : seasonNumber(seasonNumber), title(title), url(url), number(number) {}
 
-int Episode::getSerieId() const {
-    return serieId;
+int Episode::getSeasonNumber() const {
+    return seasonNumber;
 }
 
 std::string Episode::getTitle() const {

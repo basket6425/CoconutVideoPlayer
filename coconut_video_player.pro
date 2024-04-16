@@ -14,6 +14,7 @@ SOURCES += \
     loadingscreen.cpp \
     main.cpp \
     mainwindow.cpp \
+    season.cpp \
     serie.cpp \
     userinterface.cpp \
     videoplayer.cpp
@@ -23,6 +24,7 @@ HEADERS += \
     episode.h \
     loadingscreen.h \
     mainwindow.h \
+    season.h \
     serie.h \
     userinterface.h \
     videoplayer.h

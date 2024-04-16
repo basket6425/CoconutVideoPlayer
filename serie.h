@@ -3,14 +3,15 @@
 
 #include <string>
 #include <vector>
-#include "episode.h"
+#include "season.h"
 
 class Serie {
 private:
     int id;
     std::string name;
     std::string url;
-    std::vector<Episode*> episodes;
+    std::vector<Season*> seasons;
+    int numberSeasons;
 
 public:
     Serie(int id, std::string name, std::string url);
@@ -18,8 +19,9 @@ public:
     int getId() const;
     std::string getName() const;
     std::string getUrl() const;
-    const std::vector<Episode*>& getEpisodes() const;
-    void loadEpisodes();
+    const std::vector<Season*>& getSeasons() const;
+    int getNumberSeasons() const;
+    void loadSeasons();
 };
 
 #endif // SERIE_H

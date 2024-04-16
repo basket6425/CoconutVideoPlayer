@@ -49,7 +49,7 @@ void Client::loadSeries(){
         Serie *serie = new Serie(id, seriesName.toStdString(), urlConnect+"/"+seriesName.toStdString());
         series.push_back(serie);
         id++;
-        serie->loadEpisodes();
+        serie->loadSeasons();
     }
 }
 
