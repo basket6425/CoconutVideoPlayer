@@ -3,7 +3,6 @@
 #include <QFrame>
 
 LoadingScreen::LoadingScreen(QWidget *parent) : QWidget(parent) {
-    setWindowTitle("Coconut Video Player"); // Titre de la fenêtre
 
     this->setStyleSheet("background-color: #c59c7c;");
 
@@ -40,7 +39,7 @@ LoadingScreen::LoadingScreen(QWidget *parent) : QWidget(parent) {
     layout->addWidget(loadingGifLabel, 0, Qt::AlignCenter); // Centrer le GIF horizontalement
 
     // Ajouter une marge entre les éléments du layout
-    layout->setContentsMargins(0, 120, 0, 50); // Marge de 50 pixels en haut et en bas
+    layout->setContentsMargins(0, 120, 0, 30); // Marge de 50 pixels en haut et en bas
 
     // Utiliser un layout vertical pour centrer le QFrame dans la fenêtre principale
     QVBoxLayout *mainLayout = new QVBoxLayout(this);

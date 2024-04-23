@@ -32,8 +32,9 @@ int main(int argc, char *argv[])
 
     std::unique_ptr<UserInterface> ui(new UserInterface());
     QWidget* actualWidget = ui->showLoadingScreen();
-    actualWidget->setMinimumSize(UserInterface::MinimumWindowWidth,UserInterface::MinimumWindowHeight);
+    actualWidget->setMinimumSize(UserInterface::MIN_WINDOW_WIDTH,UserInterface::MIN_WINDOW_HEIGTH);
     actualWidget->showMaximized();
+    actualWidget->setWindowTitle(UserInterface::WINDOW_TITLE);
 
     return app.exec();
 }
