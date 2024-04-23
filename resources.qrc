@@ -1,0 +1,5 @@
+<RCC>
+    <qresource prefix="/images">
+        <file alias="load">resources/load.gif</file>
+    </qresource>
+</RCC>

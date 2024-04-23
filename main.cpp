@@ -6,11 +6,12 @@
 #include <QApplication>
 #include <QDir>
 
+#include "loadingscreen.h"
+#include <QTimer>
+
 int main(int argc, char *argv[])
 {
-    QApplication a(argc, argv);
-    MainWindow w;
-    //w.show();
+    QApplication app(argc, argv);
 
     Client *client = new Client();
     client->connect();
@@ -19,7 +20,20 @@ int main(int argc, char *argv[])
     //std::cout << client->getSeries().back()->getName() << std::endl;
     //std::cout << client->getSeries().back()->getEpisodes().back() << std::endl;
 
+    //LoadingScreen *loadingScreen = new LoadingScreen();
+    //loadingScreen->show();
 
+    //QTimer::singleShot(20000, loadingScreen, [&](){
+        // Logique pour fermer l'écran de chargement et montrer la fenêtre principale
+        //loadingScreen->close();
+        //MainWindow *mainWindow = new MainWindow();
+        //mainWindow->show();
+    //});
 
-    return a.exec();
+    std::unique_ptr<UserInterface> ui(new UserInterface());
+    QWidget* actualWidget = ui->showLoadingScreen();
+    actualWidget->setMinimumSize(UserInterface::MinimumWindowWidth,UserInterface::MinimumWindowHeight);
+    actualWidget->showMaximized();
+
+    return app.exec();
 }

@@ -1,10 +1,20 @@
 #ifndef LOADINGSCREEN_H
 #define LOADINGSCREEN_H
 
-class LoadingScreen
-{
+#include <QWidget>
+#include <QLabel>
+#include <QMovie>
+
+class LoadingScreen : public QWidget {
+    Q_OBJECT
+
 public:
-    LoadingScreen();
+    explicit LoadingScreen(QWidget *parent = nullptr);
+
+private:
+    QLabel *welcomeLabel;
+    QLabel *loadingGifLabel;
+    QMovie *loadingGif;
 };
 
 #endif // LOADINGSCREEN_H

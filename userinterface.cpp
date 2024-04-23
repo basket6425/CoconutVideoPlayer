@@ -1,4 +1,5 @@
 #include "userInterface.h"
+#include "loadingscreen.h"
 #include <iostream>
 #include <algorithm>
 
@@ -20,7 +21,7 @@ void UserInterface::displayEpisodes(const std::vector<Episode*>& episodes) {
 
     // Afficher les épisodes triés
     for (const Episode* episode : sortedEpisodes) {
-        std::cout << "Saison : " << episode->getSeasonNumber() << ", Title: " << episode->getTitle() << " , Url: " + episode->getUrl()<< ", Number: " << episode->getNumber() << std::endl;
+        std::cout << "Episode number: " << episode->getNumber() <<  ", Title: " << episode->getTitle() << ", Season : " << episode->getSeasonNumber() << std::endl;
     }
 }
 
@@ -41,9 +42,9 @@ void UserInterface::displaySeasons(const std::vector<Season*>& seasons) {
 
 void UserInterface::displayAllStructure(const std::vector<Serie*>& series){
     for (const Serie* serie : series) {
-        std::cout << "SERIE::   id: " << serie->getId() << ", Name: " << serie->getName() << ", URL: " << serie->getUrl() << ", Number Seasons: "<< serie->getNumberSeasons() << std::endl;
+        std::cout << "SERIE:   Name: " << serie->getName() << ", Number Seasons: "<< serie->getNumberSeasons() << std::endl;
         for(const Season* season : serie->getSeasons()){
-            std::cout << "  SEASON::  Name : " << season->getName() << ", Serie : " << season->getSerieName() << ", Url: " << season->getUrl() << ", Number of episodes : " << season->getNumberEpisodes() << std::endl;
+            std::cout << "  SEASON:  " << season->getName() <<  ", Number of episodes : " << season->getNumberEpisodes() << std::endl;
             displayEpisodes(season->getEpisodes());
         }
     }
@@ -55,4 +56,8 @@ void UserInterface::watchEpisode(Episode* episode) {
 
 void UserInterface::displayError() {
     std::cout << "Une erreur s'est produite." << std::endl;
+}
+
+QWidget* UserInterface::showLoadingScreen(){
+    return new LoadingScreen();
 }

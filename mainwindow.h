@@ -1,10 +1,14 @@
 #ifndef MAINWINDOW_H
 #define MAINWINDOW_H
 
-class MainWindow
-{
+#include <QMainWindow>
+
+class MainWindow : public QMainWindow {
+    Q_OBJECT
+
 public:
-    MainWindow();
+    MainWindow(QWidget *parent = nullptr);
+    ~MainWindow();
 };
 
 #endif // MAINWINDOW_H
