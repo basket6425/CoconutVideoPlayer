@@ -31,7 +31,7 @@ int main(int argc, char *argv[])
 
     std::unique_ptr<UserInterface> ui(new UserInterface());
 
-    QTimer::singleShot(5000, loadingScreen, [&](){
+    QTimer::singleShot(500, loadingScreen, [&](){
     // Logique pour fermer l'écran de chargement et montrer la fenêtre principale
     loadingScreen->close();
 

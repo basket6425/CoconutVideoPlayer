@@ -2,7 +2,8 @@
     <qresource prefix="/images">
         <file alias="load">resources/load.gif</file>
         <file alias="home">resources/home-removebg-preview.png</file>
-        <file alias="serie">resources/5554375.png</file>
+        <file alias="season">resources/5554375.png</file>
         <file alias="media">resources/media.png</file>
+        <file alias="settings">resources/settings.png</file>
     </qresource>
 </RCC>
