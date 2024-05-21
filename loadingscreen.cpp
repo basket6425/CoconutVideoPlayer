@@ -2,6 +2,8 @@
 #include <QVBoxLayout>
 #include <QFrame>
 
+#include <QTimer>
+
 LoadingScreen::LoadingScreen(QWidget *parent) : QWidget(parent) {
 
     this->setStyleSheet("background-color: #c59c7c;");

@@ -11,16 +11,18 @@ private:
     std::string name;
     std::string url;
     std::vector<Season*> seasons;
+    std::string coverImageUrl;
     int numberSeasons;
 
 public:
-    Serie(int id, std::string name, std::string url);
+    Serie(int id, std::string name, std::string url, std::string coverImageUrl);
     ~Serie();
     int getId() const;
     std::string getName() const;
     std::string getUrl() const;
     const std::vector<Season*>& getSeasons() const;
     int getNumberSeasons() const;
+    std::string getCoverImageUrl() const;
     void loadSeasons();
 };
 

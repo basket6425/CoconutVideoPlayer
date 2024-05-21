@@ -1,4 +1,3 @@
-#include "mainwindow.h"
 #include "client.h"
 #include "userinterface.h"
 
@@ -6,35 +5,46 @@
 #include <QApplication>
 #include <QDir>
 
-#include "loadingscreen.h"
 #include <QTimer>
+
+void setupUiWindow(QWidget* widget)
+{
+    widget->setMinimumSize(UserInterface::MIN_WINDOW_WIDTH,UserInterface::MIN_WINDOW_HEIGTH);
+    widget->showMaximized();
+    widget->setWindowTitle(UserInterface::WINDOW_TITLE);
+}
 
 int main(int argc, char *argv[])
 {
     QApplication app(argc, argv);
 
+    //A paramétrer la fenêtre lors de l'appel dans UserInterface
+    LoadingScreen *loadingScreen = new LoadingScreen();
+
+    loadingScreen->show();
+    setupUiWindow(loadingScreen);
+
     Client *client = new Client();
     client->connect();
     std::cout << client->isConnected() << std::endl;
-    UserInterface::displayAllStructure(client->getSeries());
-    //std::cout << client->getSeries().back()->getName() << std::endl;
-    //std::cout << client->getSeries().back()->getEpisodes().back() << std::endl;
-
-    //LoadingScreen *loadingScreen = new LoadingScreen();
-    //loadingScreen->show();
-
-    //QTimer::singleShot(20000, loadingScreen, [&](){
-        // Logique pour fermer l'écran de chargement et montrer la fenêtre principale
-        //loadingScreen->close();
-        //MainWindow *mainWindow = new MainWindow();
-        //mainWindow->show();
-    //});
+    //UserInterface::displayAllStructure(client->getSeries());
 
     std::unique_ptr<UserInterface> ui(new UserInterface());
-    QWidget* actualWidget = ui->showLoadingScreen();
-    actualWidget->setMinimumSize(UserInterface::MIN_WINDOW_WIDTH,UserInterface::MIN_WINDOW_HEIGTH);
-    actualWidget->showMaximized();
-    actualWidget->setWindowTitle(UserInterface::WINDOW_TITLE);
+
+    QTimer::singleShot(5000, loadingScreen, [&](){
+    // Logique pour fermer l'écran de chargement et montrer la fenêtre principale
+    loadingScreen->close();
+
+
+
+    MainWindow *mw = new MainWindow(client->getSeries());
+    mw->show();
+    setupUiWindow(mw);
+    ui->displaySeries(client->getSeries(), mw);
+
+    });
+
 
     return app.exec();
 }
+

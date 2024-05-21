@@ -4,7 +4,7 @@
 #include <QDir>
 #include <iostream>
 
-Serie::Serie(int id, std::string name, std::string url) : id(id), name(name), url(url) {}
+Serie::Serie(int id, std::string name, std::string url, std::string coverImageUrl) : id(id), name(name), url(url), coverImageUrl(coverImageUrl) {}
 
 Serie::~Serie() {
     for (Season* season : seasons) {
@@ -66,7 +66,9 @@ void Serie::loadSeasons() {
     }
 }
 
-
+std::string Serie::getCoverImageUrl() const{
+    return coverImageUrl;
+}
 
 
 const std::vector<Season*>& Serie::getSeasons() const {

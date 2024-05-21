@@ -1,14 +1,17 @@
 #include "userInterface.h"
-#include "loadingscreen.h"
 #include <iostream>
 #include <algorithm>
+#include <QString>
 
 // Initialisation du membre de données statique en dehors de la classe
 const QString UserInterface::WINDOW_TITLE = "Coconut Video Player";
 
-void UserInterface::displaySeries(const std::vector<Serie*>& series) {
+void UserInterface::displaySeries(const std::vector<Serie*>& series, MainWindow* mainWindow) {
     for (const Serie* serie : series) {
         std::cout << "SERIE:    id: " << serie->getId() << ", Name: " << serie->getName() << ", URL: " << serie->getUrl() << ", Number Seasons: "<< serie->getNumberSeasons() << std::endl;
+
+        //QPixmap image(":/images/home");
+        //mainWindow->setupUiWithSeries(series);
     }
 }
 
@@ -60,6 +63,3 @@ void UserInterface::displayError() {
     std::cout << "Une erreur s'est produite." << std::endl;
 }
 
-QWidget* UserInterface::showLoadingScreen(){
-    return new LoadingScreen();
-}

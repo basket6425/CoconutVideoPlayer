@@ -1,6 +1,8 @@
 #include "client.h"
 #include <QDebug>
 #include <QDir>
+#include <QFile>
+#include <QTextStream>
 #include <iostream>
 
 Client::Client() {
@@ -15,51 +17,73 @@ Client::~Client() {
 
 void Client::connect() {
     try {
-        //Section pour l'accès à un serveur distant
+        // Section pour l'accès à un serveur distant
 
-        //Section pour l'accès à des fichiers locaux
+        // Section pour l'accès à des fichiers locaux
         localMedia();
+
     } catch (const std::exception& e) {
         std::string message = "Failed to connect to server: ";
         message += e.what();
-        qDebug() << message;
+        qDebug() << message.c_str();
     }
 }
 
 void Client::disconnect() {
-    // implémenter la logique de déconnexion du serveur
+    // Implémenter la logique de déconnexion du serveur
 }
 
-void Client::localMedia(){
+void Client::localMedia() {
     urlConnect = "D:/FinDeuxieme/Projet_P2_SP/Ressources/Serie";
     loadSeries();
     connected = 1;
 }
 
-void Client::loadSeries(){
+void Client::loadSeries() {
     QString seriesPath = QString::fromStdString(urlConnect);
     QDir seriesDir(seriesPath);
 
     // Récupérer la liste des sous-dossiers (les noms des séries)
     QStringList seriesNames = seriesDir.entryList(QDir::Dirs | QDir::NoDotAndDotDot);
 
-    // Ajouter chaque nom de série à la liste
+    // Ajouter chaque nom de série à la liste, en ignorant le dossier Cover_Images
     int id = 0;
-    foreach (const QString &seriesName, seriesNames) {
-        Serie *serie = new Serie(id, seriesName.toStdString(), urlConnect+"/"+seriesName.toStdString());
+    for (const QString &seriesName : seriesNames) {
+        std::string serieUrl = urlConnect + "/" + seriesName.toStdString();
+        QString coverImagePath = QString::fromStdString(serieUrl) + "/coverImage.jpg";
+
+        // Vérifier si le fichier coverImage.jpg existe
+        std::string coverImageUrl;
+        if (QFile::exists(coverImagePath)) {
+            coverImageUrl = coverImagePath.toStdString();
+        } else {
+            coverImageUrl = ":/images/media";  // Chemin par défaut si le fichier n'existe pas
+        }
+
+        std::cout << "coverImageUrl : " << coverImageUrl << std::endl;
+
+        Serie *serie = new Serie(id, seriesName.toStdString(), serieUrl,coverImageUrl);
         series.push_back(serie);
+        qDebug() << "Loaded series:" << seriesName;
         id++;
         serie->loadSeasons();
+
     }
+    std::cout << "Fin load Series , total series : " << series.size() << std::endl;
 }
+
 
 const std::vector<Serie*>& Client::getSeries() {
     return series;
 }
 
-std::string Client::isConnected(){
+bool Client::isConnected() {
+    return connected;
+}
+
+std::string Client::isConnected_String() {
     std::string result = "Vous n'êtes pas connecté";
-    if(connected == 1){
+    if (connected == 1) {
         result = "Vous êtes connecté";
     }
     return result;
@@ -72,6 +96,6 @@ Serie* Client::getSerieById(int id) {
             return serie;
         }
     }
-    // Si aucune série ne correspond à l'ID donné, retournez nullptr ou lancez une exception selon votre cas.
+    // Si aucune série ne correspond à l'ID donné, retournez nullptr ou lancez une exception selon le cas.
     return nullptr;
 }
