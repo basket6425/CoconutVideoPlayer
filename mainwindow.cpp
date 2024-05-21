@@ -22,6 +22,7 @@ void MainWindow::setupUi() {
     toolBar->setOrientation(Qt::Vertical);
     addToolBar(Qt::LeftToolBarArea, toolBar);
     toolBar->setFixedWidth(80);
+    toolBar->setMovable(false);
 
     // Bouton Accueil dans la barre d'outils
     QPushButton *homeButton = new QPushButton();
@@ -43,8 +44,8 @@ void MainWindow::setupUi() {
     settingsButton->setIcon(QIcon(scaledPixmapSettings));
 
     // Définir la taille de l'image dans le bouton
-    homeButton->setIconSize(QSize(52, 52));
-    settingsButton->setIconSize(QSize(47, 47));
+    homeButton->setIconSize(QSize(45, 45));
+    settingsButton->setIconSize(QSize(32, 32));
 
     // Ajouter les widgets à la barre d'outils pour centrer le bouton
     QWidget *spacerMiddle = new QWidget();
@@ -60,6 +61,10 @@ void MainWindow::setupUi() {
 
     // Layout principal pour le widget central
     mainLayout = new QVBoxLayout(centralWidget);
+    mainLayout->setContentsMargins(0, 40, 5, 20);  // Supprimer les marges du layout
+    mainLayout->setSpacing(0);  // Réduire l'espace entre les widgets
+    centralWidget->setLayout(mainLayout);
+    centralWidget->setStyleSheet("background-color: #73533c;");  // Changer la couleur de fond en vert
 
     // Espace pour afficher les séries
     scrollArea = new QScrollArea();
@@ -73,13 +78,13 @@ void MainWindow::setupUi() {
     // Styles
     toolBar->setStyleSheet("QToolBar { background-color: #d0d0d8; padding: 4px; }");
     homeButton->setStyleSheet("QPushButton { background-color: #d0d0d8; color: white; border-radius: 10px;}"
-                              "QPushButton:hover { background-color: #a8a8b7; }");
+                              "QPushButton:hover { background-color: #aaaaaa; }");
     settingsButton->setStyleSheet("QPushButton { background-color: #d0d0d8; color: white; border-radius: 10px;}"
-                                  "QPushButton:hover { background-color: #a8a8b7; }");
+                                  "QPushButton:hover { background-color: #aaaaaa; }");
     scrollArea->setStyleSheet("QScrollArea { border: none; }"
-                              "QScrollBar:vertical { background: #333; width: 10px; }"
-                              "QScrollBar::handle:vertical { background: #555; }"
-                              "QScrollBar::handle:vertical:hover { background: #777; }");
+                              "QScrollBar:vertical { background: #d0d0d8; width: 10px; }"
+                              "QScrollBar::handle:vertical { background: #c59c7c; }"
+                              "QScrollBar::handle:vertical:hover { background: #e47c00; }");
 
     connect(homeButton, &QPushButton::clicked, [this]() {
         backToHome();
@@ -96,24 +101,31 @@ void MainWindow::addSeriesToGrid(int numberOfSeries, QWidget *parentWidget, QGri
         QString coverImagePath = QString::fromStdString(serie->getCoverImageUrl());
 
         QPushButton *seriesButton = new QPushButton(parentWidget);
+        //#c59c7c
+        seriesButton->setStyleSheet("QPushButton {border-radius: 5px;}" //background-color: #efeef6;
+                                  "QPushButton:hover { background-color: #ff9a00; }");
+
         QPixmap pixmap(coverImagePath);
 
         if (!pixmap.isNull()) {
             seriesButton->setIcon(QIcon(pixmap));
-            seriesButton->setIconSize(QSize(175, 175));
+            seriesButton->setIconSize(QSize(236, 138));
             std::cout << "Image found: " << coverImagePath.toStdString() << std::endl;
         } else {
             seriesButton->setText("Image not found");
             std::cout << "Image not found: " << coverImagePath.toStdString() << std::endl;
         }
 
-        seriesButton->setFixedSize(175, 175);
+        seriesButton->setFixedSize(245, 140);
 
         QLabel *nameLabel = new QLabel(QString::fromStdString(serie->getName()), parentWidget);
         nameLabel->setAlignment(Qt::AlignCenter);
+        nameLabel->setStyleSheet("QLabel { color: #efeef6; }");
+        QFont font("Arial", 12, QFont::Bold);
+        nameLabel->setFont(font);
 
         QWidget *container = new QWidget(parentWidget);
-        container->setFixedSize(185, 230); // Définir une taille fixe pour le conteneur
+        container->setFixedSize(253, 210); // Définir une taille fixe pour le conteneur
         QVBoxLayout *vLayout = new QVBoxLayout(container);
         vLayout->setSpacing(0); // Pour réduire l'espace entre l'image et le texte
         vLayout->addWidget(seriesButton);
@@ -144,25 +156,30 @@ void MainWindow::addSeasonsToGrid(const Serie* serie, QWidget *parentWidget, QGr
         QString seasonNumber = QString("Season %1").arg(i + 1);  // Numérotation des saisons
 
         QPushButton *seasonButton = new QPushButton(parentWidget);
+        seasonButton->setStyleSheet("QPushButton { background-color: #c59c7c; border-radius: 5px;}"
+                      "QPushButton:hover { background-color: #ff9a00; }");
         QString defaultImagePath = ":/images/season";  // Chemin de l'image par défaut
         QPixmap pixmap(defaultImagePath);
 
         if (!pixmap.isNull()) {
             seasonButton->setIcon(QIcon(pixmap));
-            seasonButton->setIconSize(QSize(175, 175));
+            seasonButton->setIconSize(QSize(236, 138));
             std::cout << "Image found: " << defaultImagePath.toStdString() << std::endl;
         } else {
             seasonButton->setText("Image not found");
             std::cout << "Image not found: " << defaultImagePath.toStdString() << std::endl;
         }
 
-        seasonButton->setFixedSize(175, 175);
+        seasonButton->setFixedSize(245, 140);
 
         QLabel *nameLabel = new QLabel(seasonNumber, parentWidget);
         nameLabel->setAlignment(Qt::AlignCenter);
+        nameLabel->setStyleSheet("QLabel { color: #efeef6; }");
+        QFont font("Arial", 12, QFont::Bold);
+        nameLabel->setFont(font);
 
         QWidget *container = new QWidget(parentWidget);
-        container->setFixedSize(185, 230); // Définir une taille fixe pour le conteneur
+        container->setFixedSize(253, 210); // Définir une taille fixe pour le conteneur
         QVBoxLayout *vLayout = new QVBoxLayout(container);
         vLayout->setSpacing(0); // Pour réduire l'espace entre l'image et le texte
         vLayout->addWidget(seasonButton);
@@ -190,18 +207,33 @@ void MainWindow::addEpisodesToGrid(const Season* season, QWidget *parentWidget, 
 
     for (int i = 0; i < episodes.size(); ++i) {
         const Episode* episode = episodes[i];
-        QString episodeName = QString::fromStdString(episode->getTitle());
-        QString episodeNumber = QString::number(episode->getNumber());
+        QString episodeNumber = QString("Episode %1").arg(i + 1);  // Numérotation des épisodes
 
         QPushButton *episodeButton = new QPushButton(parentWidget);
-        episodeButton->setText(episodeName);
-        episodeButton->setFixedSize(175, 175);
+        episodeButton->setStyleSheet("QPushButton { background-color: #c59c7c; border-radius: 5px;}"
+                                     "QPushButton:hover { background-color: #ff9a00; }");
+        QString defaultImagePath = ":/images/episode";  // Chemin de l'image par défaut
+        QPixmap pixmap(defaultImagePath);
 
-        QLabel *nameLabel = new QLabel(episodeNumber + " - " + episodeName, parentWidget);
+        if (!pixmap.isNull()) {
+            episodeButton->setIcon(QIcon(pixmap));
+            episodeButton->setIconSize(QSize(170, 110));
+            std::cout << "Image found: " << defaultImagePath.toStdString() << std::endl;
+        } else {
+            episodeButton->setText("Image not found");
+            std::cout << "Image not found: " << defaultImagePath.toStdString() << std::endl;
+        }
+
+        episodeButton->setFixedSize(245, 140);
+
+        QLabel *nameLabel = new QLabel(episodeNumber, parentWidget);
         nameLabel->setAlignment(Qt::AlignCenter);
+        nameLabel->setStyleSheet("QLabel { color: #efeef6; }");
+        QFont font("Arial", 12, QFont::Bold);
+        nameLabel->setFont(font);
 
         QWidget *container = new QWidget(parentWidget);
-        container->setFixedSize(185, 230); // Définir une taille fixe pour le conteneur
+        container->setFixedSize(253, 210); // Définir une taille fixe pour le conteneur
         QVBoxLayout *vLayout = new QVBoxLayout(container);
         vLayout->setSpacing(0); // Pour réduire l'espace entre l'image et le texte
         vLayout->addWidget(episodeButton);
@@ -220,6 +252,7 @@ void MainWindow::addEpisodesToGrid(const Season* season, QWidget *parentWidget, 
         });
     }
 }
+
 
 void MainWindow::clearGrid(QGridLayout *gridLayout) {
     while (QLayoutItem* item = gridLayout->takeAt(0)) {
