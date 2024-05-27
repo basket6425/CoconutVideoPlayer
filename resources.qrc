@@ -6,5 +6,6 @@
         <file alias="media">resources/media.png</file>
         <file alias="settings">resources/settings.png</file>
         <file alias="episode">resources/episode.png</file>
+        <file alias="return">resources/returnArrow.png</file>
     </qresource>
 </RCC>

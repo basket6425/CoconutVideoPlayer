@@ -151,13 +151,54 @@ void MainWindow::addSeasonsToGrid(const Serie* serie, QWidget *parentWidget, QGr
     const int numberOfColumns = 4;
     const std::vector<Season*>& seasons = serie->getSeasons();
 
+    // Ajouter le bouton de retour
+    QPushButton *returnButton = new QPushButton(parentWidget);
+    returnButton->setStyleSheet("QPushButton { background-color: #c59c7c; border-radius: 5px;}"
+                                "QPushButton:hover { background-color: #ff9a00; }");
+
+    QString returnImagePath = ":/images/return";  // Chemin de l'image de retour
+    QPixmap returnPixmap(returnImagePath);
+
+    if (!returnPixmap.isNull()) {
+        returnButton->setIcon(QIcon(returnPixmap));
+        returnButton->setIconSize(QSize(120, 80)); // Ajuster la taille de l'icône
+        std::cout << "Image found: " << returnImagePath.toStdString() << std::endl;
+    } else {
+        returnButton->setText("Image not found");
+        std::cout << "Image not found: " << returnImagePath.toStdString() << std::endl;
+    }
+
+    returnButton->setFixedSize(245, 140);
+
+    QLabel *returnLabel = new QLabel("Retour", parentWidget);
+    returnLabel->setAlignment(Qt::AlignCenter);
+    returnLabel->setStyleSheet("QLabel { color: #efeef6; }");
+    QFont font("Arial", 12, QFont::Bold);
+    returnLabel->setFont(font);
+
+    QWidget *returnContainer = new QWidget(parentWidget);
+    returnContainer->setFixedSize(253, 210); // Définir une taille fixe pour le conteneur
+    QVBoxLayout *returnVLayout = new QVBoxLayout(returnContainer);
+    returnVLayout->setSpacing(0); // Pour réduire l'espace entre l'image et le texte
+    returnVLayout->addWidget(returnButton);
+    returnVLayout->addWidget(returnLabel);
+    returnVLayout->setAlignment(returnButton, Qt::AlignHCenter);
+    returnVLayout->setAlignment(returnLabel, Qt::AlignHCenter);
+    returnContainer->setLayout(returnVLayout);
+
+    gridLayout->addWidget(returnContainer, 0, 0);
+
+    connect(returnButton, &QPushButton::clicked, [this]() {
+        backToHome();
+    });
+
     for (int i = 0; i < seasons.size(); ++i) {
         const Season* season = seasons[i];
-        QString seasonNumber = QString("Season %1").arg(i + 1);  // Numérotation des saisons
+        QString seasonNumber = QString("Saison %1").arg(i + 1);  // Numérotation des saisons
 
         QPushButton *seasonButton = new QPushButton(parentWidget);
         seasonButton->setStyleSheet("QPushButton { background-color: #c59c7c; border-radius: 5px;}"
-                      "QPushButton:hover { background-color: #ff9a00; }");
+                                    "QPushButton:hover { background-color: #ff9a00; }");
         QString defaultImagePath = ":/images/season";  // Chemin de l'image par défaut
         QPixmap pixmap(defaultImagePath);
 
@@ -188,8 +229,8 @@ void MainWindow::addSeasonsToGrid(const Serie* serie, QWidget *parentWidget, QGr
         vLayout->setAlignment(nameLabel, Qt::AlignHCenter);
         container->setLayout(vLayout);
 
-        int row = i / numberOfColumns;
-        int col = i % numberOfColumns;
+        int row = (i + 1) / numberOfColumns; // Décalage des rangées pour prendre en compte le bouton de retour
+        int col = (i + 1) % numberOfColumns;
         gridLayout->addWidget(container, row, col);
 
         // Connecter le bouton à une fonction de gestion des épisodes
@@ -199,15 +240,60 @@ void MainWindow::addSeasonsToGrid(const Serie* serie, QWidget *parentWidget, QGr
     }
 }
 
+
+
+
 void MainWindow::addEpisodesToGrid(const Season* season, QWidget *parentWidget, QGridLayout *gridLayout) {
     clearGrid(gridLayout);
 
     const int numberOfColumns = 4;
     const std::vector<Episode*>& episodes = season->getEpisodes();
 
+    // Ajouter le bouton de retour
+    QPushButton *returnButton = new QPushButton(parentWidget);
+    returnButton->setStyleSheet("QPushButton { background-color: #c59c7c; border-radius: 5px;}"
+                                "QPushButton:hover { background-color: #ff9a00; }");
+
+    QString returnImagePath = ":/images/return";  // Chemin de l'image de retour
+    QPixmap returnPixmap(returnImagePath);
+
+    if (!returnPixmap.isNull()) {
+        returnButton->setIcon(QIcon(returnPixmap));
+        returnButton->setIconSize(QSize(120, 80)); // Ajuster la taille de l'icône
+        std::cout << "Image found: " << returnImagePath.toStdString() << std::endl;
+    } else {
+        returnButton->setText("Image not found");
+        std::cout << "Image not found: " << returnImagePath.toStdString() << std::endl;
+    }
+
+    returnButton->setFixedSize(245, 140);
+
+    QLabel *returnLabel = new QLabel("Retour", parentWidget);
+    returnLabel->setAlignment(Qt::AlignCenter);
+    returnLabel->setStyleSheet("QLabel { color: #efeef6; }");
+    QFont font("Arial", 12, QFont::Bold);
+    returnLabel->setFont(font);
+
+    QWidget *returnContainer = new QWidget(parentWidget);
+    returnContainer->setFixedSize(253, 210); // Définir une taille fixe pour le conteneur
+    QVBoxLayout *returnVLayout = new QVBoxLayout(returnContainer);
+    returnVLayout->setSpacing(0); // Pour réduire l'espace entre l'image et le texte
+    returnVLayout->addWidget(returnButton);
+    returnVLayout->addWidget(returnLabel);
+    returnVLayout->setAlignment(returnButton, Qt::AlignHCenter);
+    returnVLayout->setAlignment(returnLabel, Qt::AlignHCenter);
+    returnContainer->setLayout(returnVLayout);
+
+    gridLayout->addWidget(returnContainer, 0, 0);
+
+    connect(returnButton, &QPushButton::clicked, [this, season]() {
+        int idSerie = season->getSerieId();
+        showSeasons(findSerieById(idSerie)); // Retourner à la vue des saisons
+    });
+
     for (int i = 0; i < episodes.size(); ++i) {
         const Episode* episode = episodes[i];
-        QString episodeNumber = QString("Episode %1").arg(i + 1);  // Numérotation des épisodes
+        QString episodeNumber = QString("Épisode %1").arg(i + 1);  // Numérotation des épisodes
 
         QPushButton *episodeButton = new QPushButton(parentWidget);
         episodeButton->setStyleSheet("QPushButton { background-color: #c59c7c; border-radius: 5px;}"
@@ -242,13 +328,21 @@ void MainWindow::addEpisodesToGrid(const Season* season, QWidget *parentWidget, 
         vLayout->setAlignment(nameLabel, Qt::AlignHCenter);
         container->setLayout(vLayout);
 
-        int row = i / numberOfColumns;
-        int col = i % numberOfColumns;
+        int row = (i + 1) / numberOfColumns; // Décalage des rangées pour prendre en compte le bouton de retour
+        int col = (i + 1) % numberOfColumns;
         gridLayout->addWidget(container, row, col);
 
-        // Connecter le bouton à une fonction de gestion de l'épisode
-        connect(episodeButton, &QPushButton::clicked, [episode]() {
-            std::cout << "Episode clicked: " << episode->getTitle() << std::endl;
+        connect(episodeButton, &QPushButton::clicked, [this, episode]() {
+            savedGeometry = this->geometry();
+            videoPlayer = new VideoPlayer();
+            std::cout << "Episode URL: " << episode->getUrl() << std::endl;  // Ajouter une ligne de débogage
+            videoPlayer->resize(this->size()); // Définir la taille de la fenêtre VideoPlayer
+            videoPlayer->rect() = savedGeometry;
+            videoPlayer->show();
+            this->hide();
+            connect(videoPlayer, &VideoPlayer::stopPressed, this, &MainWindow::backToMainWindow);
+            videoPlayer->loadEpisode(QString::fromStdString(episode->getUrl())); // Charger l'épisode dans le lecteur vidéo
+            videoPlayer->start(); // Démarrer la lecture
         });
     }
 }
@@ -276,3 +370,23 @@ void MainWindow::showEpisodes(const Season* season){
 void MainWindow::backToHome(){
     addSeriesToGrid(series.size(), seriesWidget, gridLayout);
 }
+
+void MainWindow::backToMainWindow() {
+    this->setGeometry(savedGeometry); // Restaurer la géométrie de la fenêtre
+    this->resize(videoPlayer->size());
+    videoPlayer->close();
+    videoPlayer = nullptr;
+    delete videoPlayer; // Assure de supprimer le lecteur vidéo pour éviter les fuites de mémoire
+    this->setVisible(true);
+}
+
+Serie* MainWindow::findSerieById(int id) {
+    for (Serie* serie : series) {
+        if (serie->getId() == id) {
+            return serie;
+        }
+    }
+    return nullptr; // Si aucune série n'est trouvée avec cet ID
+}
+
+

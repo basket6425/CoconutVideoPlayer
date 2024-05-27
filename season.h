@@ -15,7 +15,7 @@ private:
     std::vector<Episode*> episodes;
 
 public:
-    Season(int serieId, std::string serieName, int number, std::string name, std::string url);
+    Season(int serieId, std::string serieName,int number, std::string name, std::string url);
     ~Season();
     void loadEpisodes();
     int getSerieId() const;

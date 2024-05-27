@@ -7,6 +7,7 @@
 #include <QToolButton>
 #include <QScrollArea>
 #include <QGridLayout>
+#include "videoplayer.h"
 
 class MainWindow : public QMainWindow {
     Q_OBJECT
@@ -25,14 +26,19 @@ private:
     void addSeasonsToGrid(const Serie* serie, QWidget *parentWidget, QGridLayout *gridLayout);
     void addEpisodesToGrid(const Season* season, QWidget *parentWidget, QGridLayout *gridLayout);
     void clearGrid(QGridLayout *gridLayout);
+    void backToMainWindow();
+    Serie* findSerieById(int id);
 
     QWidget *centralWidget;
     QVBoxLayout *mainLayout;
     QScrollArea *scrollArea;
     QWidget *seriesWidget;
     QGridLayout *gridLayout;
+    QRect savedGeometry; // Pour stocker la géométrie de la fenêtre
 
     const std::vector<Serie*>& series;
+
+    VideoPlayer *videoPlayer;
 };
 
 #endif // MAINWINDOW_H

@@ -1,5 +1,6 @@
 #include "client.h"
 #include "userinterface.h"
+#include "videoplayer.h"
 
 #include <iostream>
 #include <QApplication>
@@ -44,6 +45,13 @@ int main(int argc, char *argv[])
 
     });
 
+
+    /*
+    VideoPlayer *vp = new VideoPlayer();
+    vp->show();
+    vp->loadEpisode("D:/FinDeuxieme/Projet_P2_SP/Ressources/Serie/Dexter/Saison 1/1_test.mp4");
+    vp->start();
+*/
 
     return app.exec();
 }
