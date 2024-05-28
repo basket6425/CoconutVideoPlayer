@@ -7,6 +7,7 @@
 #include <QToolButton>
 #include <QScrollArea>
 #include <QGridLayout>
+#include <QStackedWidget>
 #include "videoplayer.h"
 
 class MainWindow : public QMainWindow {
@@ -28,6 +29,10 @@ private:
     void clearGrid(QGridLayout *gridLayout);
     void backToMainWindow();
     Serie* findSerieById(int id);
+
+    QStackedWidget *stackedWidget; // Pour gérer les différentes interfaces
+    QWidget *mainInterface;
+    QWidget *videoInterface;
 
     QWidget *centralWidget;
     QVBoxLayout *mainLayout;

@@ -333,12 +333,20 @@ void MainWindow::addEpisodesToGrid(const Season* season, QWidget *parentWidget, 
         gridLayout->addWidget(container, row, col);
 
         connect(episodeButton, &QPushButton::clicked, [this, episode]() {
-            savedGeometry = this->geometry();
+            if (!this->isFullScreen()) {
+                savedGeometry = this->geometry(); // Enregistrer la géométrie de la fenêtre actuelle
+            }
+            std::cout << "Mainwindow isFC : " << this->isFullScreen();
             videoPlayer = new VideoPlayer();
-            std::cout << "Episode URL: " << episode->getUrl() << std::endl;  // Ajouter une ligne de débogage
-            videoPlayer->resize(this->size()); // Définir la taille de la fenêtre VideoPlayer
-            videoPlayer->rect() = savedGeometry;
-            videoPlayer->show();
+            if (this->isFullScreen()) {
+                std::cout << videoPlayer->isWindowType();
+                videoPlayer->resize(this->size()); // Définir la taille de la fenêtre VideoPlayer
+                videoPlayer->show();
+                //std::cout << "VideoPlayer is FC : " << videoPlayer->isFullScreen();
+            } else {
+                videoPlayer->showFullScreen();
+                std::cout << "VideoPlayer is FC : " << videoPlayer->isFullScreen();
+            }
             this->hide();
             connect(videoPlayer, &VideoPlayer::stopPressed, this, &MainWindow::backToMainWindow);
             videoPlayer->loadEpisode(QString::fromStdString(episode->getUrl())); // Charger l'épisode dans le lecteur vidéo
@@ -372,8 +380,13 @@ void MainWindow::backToHome(){
 }
 
 void MainWindow::backToMainWindow() {
-    this->setGeometry(savedGeometry); // Restaurer la géométrie de la fenêtre
-    this->resize(videoPlayer->size());
+    if (this->isFullScreen()) {
+        this->showFullScreen();
+    } else {
+        this->setGeometry(savedGeometry); // Restaurer la géométrie de la fenêtre
+        this->showNormal();
+    }
+    //this->resize(videoPlayer->size());
     videoPlayer->close();
     videoPlayer = nullptr;
     delete videoPlayer; // Assure de supprimer le lecteur vidéo pour éviter les fuites de mémoire
