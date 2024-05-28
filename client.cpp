@@ -39,6 +39,7 @@ void Client::localMedia() {
     connected = 1;
 }
 
+//Cherche les séries dans le urlConnect et charge toutes les informations
 void Client::loadSeries() {
     QString seriesPath = QString::fromStdString(urlConnect);
     QDir seriesDir(seriesPath);
@@ -51,6 +52,7 @@ void Client::loadSeries() {
     for (const QString &seriesName : seriesNames) {
         std::string serieUrl = urlConnect + "/" + seriesName.toStdString();
         QString coverImagePath = QString::fromStdString(serieUrl) + "/coverImage.jpg";
+        std::cout << "image Path : " << (coverImagePath).toStdString() << std::endl;
 
         // Vérifier si le fichier coverImage.jpg existe
         std::string coverImageUrl;
@@ -72,6 +74,11 @@ void Client::loadSeries() {
     std::cout << "Fin load Series , total series : " << series.size() << std::endl;
 }
 
+void Client::refresh(std::string url){
+    urlConnect = url;
+    series.clear();
+    loadSeries();
+}
 
 const std::vector<Serie*>& Client::getSeries() {
     return series;

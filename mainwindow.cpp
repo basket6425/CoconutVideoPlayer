@@ -10,8 +10,12 @@
 #include <QScrollBar>
 #include <QGridLayout>
 #include <iostream>
+#include <QDialog>
+#include <QLineEdit>
+#include <QFileDialog>
 
-MainWindow::MainWindow(const std::vector<Serie*>& series, QWidget *parent) : QMainWindow(parent), series(series) {
+MainWindow::MainWindow(Client *client, QWidget *parent) : QMainWindow(parent), series(client->getSeries()) {
+    this->client = client;
     setupUi();
     addSeriesToGrid(series.size(), seriesWidget, gridLayout);
 }
@@ -89,6 +93,10 @@ void MainWindow::setupUi() {
     connect(homeButton, &QPushButton::clicked, [this]() {
         backToHome();
     });
+
+    connect(settingsButton, &QPushButton::clicked, [this]() {
+        showSettings();
+    });
 }
 
 void MainWindow::addSeriesToGrid(int numberOfSeries, QWidget *parentWidget, QGridLayout *gridLayout) {
@@ -151,46 +159,13 @@ void MainWindow::addSeasonsToGrid(const Serie* serie, QWidget *parentWidget, QGr
     const int numberOfColumns = 4;
     const std::vector<Season*>& seasons = serie->getSeasons();
 
-    // Ajouter le bouton de retour
-    QPushButton *returnButton = new QPushButton(parentWidget);
-    returnButton->setStyleSheet("QPushButton { background-color: #c59c7c; border-radius: 5px;}"
-                                "QPushButton:hover { background-color: #ff9a00; }");
-
-    QString returnImagePath = ":/images/return";  // Chemin de l'image de retour
-    QPixmap returnPixmap(returnImagePath);
-
-    if (!returnPixmap.isNull()) {
-        returnButton->setIcon(QIcon(returnPixmap));
-        returnButton->setIconSize(QSize(120, 80)); // Ajuster la taille de l'icône
-        std::cout << "Image found: " << returnImagePath.toStdString() << std::endl;
-    } else {
-        returnButton->setText("Image not found");
-        std::cout << "Image not found: " << returnImagePath.toStdString() << std::endl;
-    }
-
-    returnButton->setFixedSize(245, 140);
-
-    QLabel *returnLabel = new QLabel("Retour", parentWidget);
-    returnLabel->setAlignment(Qt::AlignCenter);
-    returnLabel->setStyleSheet("QLabel { color: #efeef6; }");
-    QFont font("Arial", 12, QFont::Bold);
-    returnLabel->setFont(font);
-
-    QWidget *returnContainer = new QWidget(parentWidget);
-    returnContainer->setFixedSize(253, 210); // Définir une taille fixe pour le conteneur
-    QVBoxLayout *returnVLayout = new QVBoxLayout(returnContainer);
-    returnVLayout->setSpacing(0); // Pour réduire l'espace entre l'image et le texte
-    returnVLayout->addWidget(returnButton);
-    returnVLayout->addWidget(returnLabel);
-    returnVLayout->setAlignment(returnButton, Qt::AlignHCenter);
-    returnVLayout->setAlignment(returnLabel, Qt::AlignHCenter);
-    returnContainer->setLayout(returnVLayout);
-
-    gridLayout->addWidget(returnContainer, 0, 0);
+    QWidget* returnContainer = addReturnButton(parentWidget);
 
     connect(returnButton, &QPushButton::clicked, [this]() {
         backToHome();
     });
+
+    gridLayout->addWidget(returnContainer, 0, 0);
 
     for (int i = 0; i < seasons.size(); ++i) {
         const Season* season = seasons[i];
@@ -202,14 +177,8 @@ void MainWindow::addSeasonsToGrid(const Serie* serie, QWidget *parentWidget, QGr
         QString defaultImagePath = ":/images/season";  // Chemin de l'image par défaut
         QPixmap pixmap(defaultImagePath);
 
-        if (!pixmap.isNull()) {
-            seasonButton->setIcon(QIcon(pixmap));
-            seasonButton->setIconSize(QSize(236, 138));
-            std::cout << "Image found: " << defaultImagePath.toStdString() << std::endl;
-        } else {
-            seasonButton->setText("Image not found");
-            std::cout << "Image not found: " << defaultImagePath.toStdString() << std::endl;
-        }
+        seasonButton->setIcon(QIcon(pixmap));
+        seasonButton->setIconSize(QSize(236, 138));
 
         seasonButton->setFixedSize(245, 140);
 
@@ -237,11 +206,9 @@ void MainWindow::addSeasonsToGrid(const Serie* serie, QWidget *parentWidget, QGr
         connect(seasonButton, &QPushButton::clicked, [this, season]() {
             showEpisodes(season);
         });
+
     }
 }
-
-
-
 
 void MainWindow::addEpisodesToGrid(const Season* season, QWidget *parentWidget, QGridLayout *gridLayout) {
     clearGrid(gridLayout);
@@ -249,70 +216,19 @@ void MainWindow::addEpisodesToGrid(const Season* season, QWidget *parentWidget, 
     const int numberOfColumns = 4;
     const std::vector<Episode*>& episodes = season->getEpisodes();
 
-    // Ajouter le bouton de retour
-    QPushButton *returnButton = new QPushButton(parentWidget);
-    returnButton->setStyleSheet("QPushButton { background-color: #c59c7c; border-radius: 5px;}"
-                                "QPushButton:hover { background-color: #ff9a00; }");
-
-    QString returnImagePath = ":/images/return";  // Chemin de l'image de retour
-    QPixmap returnPixmap(returnImagePath);
-
-    if (!returnPixmap.isNull()) {
-        returnButton->setIcon(QIcon(returnPixmap));
-        returnButton->setIconSize(QSize(120, 80)); // Ajuster la taille de l'icône
-        std::cout << "Image found: " << returnImagePath.toStdString() << std::endl;
-    } else {
-        returnButton->setText("Image not found");
-        std::cout << "Image not found: " << returnImagePath.toStdString() << std::endl;
-    }
-
-    returnButton->setFixedSize(245, 140);
-
-    QLabel *returnLabel = new QLabel("Retour", parentWidget);
-    returnLabel->setAlignment(Qt::AlignCenter);
-    returnLabel->setStyleSheet("QLabel { color: #efeef6; }");
-    QFont font("Arial", 12, QFont::Bold);
-    returnLabel->setFont(font);
-
-    QWidget *returnContainer = new QWidget(parentWidget);
-    returnContainer->setFixedSize(253, 210); // Définir une taille fixe pour le conteneur
-    QVBoxLayout *returnVLayout = new QVBoxLayout(returnContainer);
-    returnVLayout->setSpacing(0); // Pour réduire l'espace entre l'image et le texte
-    returnVLayout->addWidget(returnButton);
-    returnVLayout->addWidget(returnLabel);
-    returnVLayout->setAlignment(returnButton, Qt::AlignHCenter);
-    returnVLayout->setAlignment(returnLabel, Qt::AlignHCenter);
-    returnContainer->setLayout(returnVLayout);
-
-    gridLayout->addWidget(returnContainer, 0, 0);
+    QWidget* returnContainer = addReturnButton(parentWidget);
 
     connect(returnButton, &QPushButton::clicked, [this, season]() {
         int idSerie = season->getSerieId();
         showSeasons(findSerieById(idSerie)); // Retourner à la vue des saisons
     });
 
-    for (int i = 0; i < episodes.size(); ++i) {
-        const Episode* episode = episodes[i];
-        QString episodeNumber = QString("Épisode %1").arg(i + 1);  // Numérotation des épisodes
+    gridLayout->addWidget(returnContainer, 0, 0);
 
-        QPushButton *episodeButton = new QPushButton(parentWidget);
-        episodeButton->setStyleSheet("QPushButton { background-color: #c59c7c; border-radius: 5px;}"
-                                     "QPushButton:hover { background-color: #ff9a00; }");
-        QString defaultImagePath = ":/images/episode";  // Chemin de l'image par défaut
-        QPixmap pixmap(defaultImagePath);
+    if(episodes.size() == 0){
+        QString noEpisodes = QString("Aucun épisode disponible !");  // Message si aucun épisode disponible
 
-        if (!pixmap.isNull()) {
-            episodeButton->setIcon(QIcon(pixmap));
-            episodeButton->setIconSize(QSize(170, 110));
-            std::cout << "Image found: " << defaultImagePath.toStdString() << std::endl;
-        } else {
-            episodeButton->setText("Image not found");
-            std::cout << "Image not found: " << defaultImagePath.toStdString() << std::endl;
-        }
-
-        episodeButton->setFixedSize(245, 140);
-
-        QLabel *nameLabel = new QLabel(episodeNumber, parentWidget);
+        QLabel *nameLabel = new QLabel(noEpisodes, parentWidget);
         nameLabel->setAlignment(Qt::AlignCenter);
         nameLabel->setStyleSheet("QLabel { color: #efeef6; }");
         QFont font("Arial", 12, QFont::Bold);
@@ -322,33 +238,70 @@ void MainWindow::addEpisodesToGrid(const Season* season, QWidget *parentWidget, 
         container->setFixedSize(253, 210); // Définir une taille fixe pour le conteneur
         QVBoxLayout *vLayout = new QVBoxLayout(container);
         vLayout->setSpacing(0); // Pour réduire l'espace entre l'image et le texte
-        vLayout->addWidget(episodeButton);
         vLayout->addWidget(nameLabel);
-        vLayout->setAlignment(episodeButton, Qt::AlignHCenter);
         vLayout->setAlignment(nameLabel, Qt::AlignHCenter);
         container->setLayout(vLayout);
 
-        int row = (i + 1) / numberOfColumns; // Décalage des rangées pour prendre en compte le bouton de retour
-        int col = (i + 1) % numberOfColumns;
+        int row = (1) / numberOfColumns; // Décalage des rangées pour prendre en compte le bouton de retour
+        int col = (1) % numberOfColumns;
         gridLayout->addWidget(container, row, col);
 
-        connect(episodeButton, &QPushButton::clicked, [this, episode]() {
-            savedGeometry = this->geometry(); // Enregistrer la géométrie de la fenêtre actuelle
-            std::cout << "Mainwindow isFC : " << this->isFullScreen();
-            videoPlayer = new VideoPlayer();
-            if(this->isMaximized()){
-                videoPlayer->showMaximized();
-            } else {
-                videoPlayer->resize(this->size()); // Définir la taille de la fenêtre VideoPlayer
-                videoPlayer->show();
-            }
-            this->hide();
-            connect(videoPlayer, &VideoPlayer::stopPressed, this, &MainWindow::backToMainWindow);
-            videoPlayer->loadEpisode(QString::fromStdString(episode->getUrl())); // Charger l'épisode dans le lecteur vidéo
-            videoPlayer->start(); // Démarrer la lecture
-        });
+    } else {
+
+        for (int i = 0; i < episodes.size(); ++i) {
+            const Episode* episode = episodes[i];
+            QString episodeNumber = QString("Épisode %1").arg(i + 1);  // Numérotation des épisodes
+
+            QPushButton *episodeButton = new QPushButton(parentWidget);
+            episodeButton->setStyleSheet("QPushButton { background-color: #c59c7c; border-radius: 5px;}"
+                                         "QPushButton:hover { background-color: #ff9a00; }");
+            QString defaultImagePath = ":/images/episode";  // Chemin de l'image par défaut
+            QPixmap pixmap(defaultImagePath);
+
+            episodeButton->setIcon(QIcon(pixmap));
+            episodeButton->setIconSize(QSize(170, 110));
+
+            episodeButton->setFixedSize(245, 140);
+
+            QLabel *nameLabel = new QLabel(episodeNumber, parentWidget);
+            nameLabel->setAlignment(Qt::AlignCenter);
+            nameLabel->setStyleSheet("QLabel { color: #efeef6; }");
+            QFont font("Arial", 12, QFont::Bold);
+            nameLabel->setFont(font);
+
+            QWidget *container = new QWidget(parentWidget);
+            container->setFixedSize(253, 210); // Définir une taille fixe pour le conteneur
+            QVBoxLayout *vLayout = new QVBoxLayout(container);
+            vLayout->setSpacing(0); // Pour réduire l'espace entre l'image et le texte
+            vLayout->addWidget(episodeButton);
+            vLayout->addWidget(nameLabel);
+            vLayout->setAlignment(episodeButton, Qt::AlignHCenter);
+            vLayout->setAlignment(nameLabel, Qt::AlignHCenter);
+            container->setLayout(vLayout);
+
+            int row = (i + 1) / numberOfColumns; // Décalage des rangées pour prendre en compte le bouton de retour
+            int col = (i + 1) % numberOfColumns;
+            gridLayout->addWidget(container, row, col);
+
+            connect(episodeButton, &QPushButton::clicked, [this, episode]() {
+                savedGeometry = this->geometry(); // Enregistrer la géométrie de la fenêtre actuelle
+                std::cout << "Mainwindow isFC : " << this->isFullScreen();
+                videoPlayer = new VideoPlayer();
+                if(this->isMaximized()){
+                    videoPlayer->showMaximized();
+                } else {
+                    videoPlayer->resize(this->size()); // Définir la taille de la fenêtre VideoPlayer
+                    videoPlayer->show();
+                }
+                this->hide();
+                connect(videoPlayer, &VideoPlayer::stopPressed, this, &MainWindow::backToMainWindow);
+                videoPlayer->loadEpisode(QString::fromStdString(episode->getUrl())); // Charger l'épisode dans le lecteur vidéo
+                videoPlayer->start(); // Démarrer la lecture
+            });
+        }
     }
 }
+
 
 
 void MainWindow::clearGrid(QGridLayout *gridLayout) {
@@ -373,6 +326,64 @@ void MainWindow::showEpisodes(const Season* season){
 void MainWindow::backToHome(){
     addSeriesToGrid(series.size(), seriesWidget, gridLayout);
 }
+
+void MainWindow::showSettings(){
+    // Créer la boîte de dialogue
+    QDialog *settingsDialog = new QDialog(this);
+    settingsDialog->setWindowTitle("Paramètres");
+    settingsDialog->setWindowIcon(QIcon(":/images/settings"));
+
+    // Créer un layout pour la boîte de dialogue
+    QVBoxLayout *dialogLayout = new QVBoxLayout(settingsDialog);
+
+    // Ajouter un label
+    QLabel *label = new QLabel("Chemin local du dossier des séries:", settingsDialog);
+    dialogLayout->addWidget(label);
+
+    // Créer un layout horizontal pour la textbox et le bouton Parcourir
+    QHBoxLayout *hLayout = new QHBoxLayout();
+
+    // Ajouter une textbox
+    QLineEdit *textbox = new QLineEdit(settingsDialog);
+    textbox->setText(QString::fromStdString(client->urlConnect));
+    hLayout->addWidget(textbox);
+
+    // Ajouter un bouton pour ouvrir l'explorateur de fichiers
+    QPushButton *browseButton = new QPushButton("Parcourir...", settingsDialog);
+    hLayout->addWidget(browseButton);
+
+    // Ajouter le layout horizontal au layout principal
+    dialogLayout->addLayout(hLayout);
+
+    // Ajouter un bouton Rafraîchir
+    QPushButton *refreshButton = new QPushButton("Rafraîchir", settingsDialog);
+    dialogLayout->addWidget(refreshButton);
+
+    // Connecter le bouton Parcourir pour ouvrir QFileDialog pour sélectionner un dossier
+    connect(browseButton, &QPushButton::clicked, [textbox, this, settingsDialog]() {
+        QString dirPath = QFileDialog::getExistingDirectory(settingsDialog, "Sélectionnez un dossier", QString::fromStdString(this->client->urlConnect));
+        if (!dirPath.isEmpty()) {
+            textbox->setText(dirPath);
+        }
+    });
+
+    // Connecter le bouton Rafraîchir à l'appel de la méthode refresh de Client
+    connect(refreshButton, &QPushButton::clicked, [this, textbox]() {
+        this->client->refresh(textbox->text().toStdString());
+        this->addSeriesToGrid(this->series.size(), this->seriesWidget, this->gridLayout); // Mettre à jour la grille avec les nouvelles séries
+    });
+
+    settingsDialog->setModal(true);
+
+    // Définir la taille de la boîte de dialogue
+    settingsDialog->setMinimumSize(380, 120);
+    settingsDialog->setMaximumSize(380, 120);    // Ajustez la taille ici
+    settingsDialog->resize(380, 120);
+
+    // Afficher la boîte de dialogue
+    settingsDialog->exec();
+}
+
 
 void MainWindow::backToMainWindow() {
     savedGeometry = videoPlayer->geometry();
@@ -401,3 +412,43 @@ Serie* MainWindow::findSerieById(int id) {
     }
     return nullptr; // Si aucune série n'est trouvée avec cet ID
 }
+
+QWidget* MainWindow::addReturnButton(QWidget* parentWidget){
+    // Ajouter le bouton de retour
+    returnButton = new QPushButton(parentWidget);
+    returnButton->setStyleSheet("QPushButton { background-color: #ff9a00; border-radius: 5px;}"
+                                "QPushButton:hover { background-color: #efeef6; }");
+
+    QString returnImagePath = ":/images/return";  // Chemin de l'image de retour
+    QPixmap returnPixmap(returnImagePath);
+
+    if (!returnPixmap.isNull()) {
+        returnButton->setIcon(QIcon(returnPixmap));
+        returnButton->setIconSize(QSize(120, 80)); // Ajuster la taille de l'icône
+        std::cout << "Image found: " << returnImagePath.toStdString() << std::endl;
+    } else {
+        returnButton->setText("Image not found");
+        std::cout << "Image not found: " << returnImagePath.toStdString() << std::endl;
+    }
+
+    returnButton->setFixedSize(245, 140);
+
+    QLabel *returnLabel = new QLabel(" ", parentWidget);
+    returnLabel->setAlignment(Qt::AlignCenter);
+    returnLabel->setStyleSheet("QLabel { color: #efeef6; }");
+    QFont font("Arial", 12, QFont::Bold);
+    returnLabel->setFont(font);
+
+    QWidget *returnContainer = new QWidget(parentWidget);
+    returnContainer->setFixedSize(255, 210); // Définir une taille fixe pour le conteneur
+    QVBoxLayout *returnVLayout = new QVBoxLayout(returnContainer);
+    returnVLayout->setSpacing(0); // Pour réduire l'espace entre l'image et le texte
+    returnVLayout->addWidget(returnButton);
+    returnVLayout->addWidget(returnLabel);
+    returnVLayout->setAlignment(returnButton, Qt::AlignHCenter);
+    returnVLayout->setAlignment(returnLabel, Qt::AlignHCenter);
+    returnContainer->setLayout(returnVLayout);
+
+    return returnContainer;
+}
+

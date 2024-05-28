@@ -19,12 +19,15 @@ public:
     std::string isConnected_String();
     const std::vector<Serie*>& getSeries();
     Serie* getSerieById(int id);
+    std::string urlConnect;
+
+public slots:
+    void refresh(std::string url);
 
 
 private:
     void loadSeries();
     void localMedia();
-    std::string urlConnect;
     std::vector<Serie*> series;
     int connected;
 };

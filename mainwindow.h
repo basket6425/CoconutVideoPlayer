@@ -14,10 +14,11 @@ class MainWindow : public QMainWindow {
     Q_OBJECT
 
 public:
-    MainWindow(const std::vector<Serie*>& series, QWidget *parent = nullptr);
+    MainWindow(Client *client, QWidget *parent = nullptr);
 
 private slots:
     void backToHome();
+    void showSettings();
     void showSeasons(const Serie* serie);
     void showEpisodes(const Season* season);
 
@@ -29,7 +30,10 @@ private:
     void clearGrid(QGridLayout *gridLayout);
     void backToMainWindow();
     Serie* findSerieById(int id);
+    QWidget*  addReturnButton(QWidget* parentWidget);
+    QPushButton *returnButton;
 
+    Client *client;
     QWidget *centralWidget;
     QVBoxLayout *mainLayout;
     QScrollArea *scrollArea;

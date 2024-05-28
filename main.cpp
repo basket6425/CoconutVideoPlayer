@@ -12,7 +12,8 @@ void setupUiWindow(QWidget* widget)
 {
     widget->setMinimumSize(UserInterface::MIN_WINDOW_WIDTH,UserInterface::MIN_WINDOW_HEIGTH);
     widget->showMaximized();
-    widget->setWindowTitle(UserInterface::WINDOW_TITLE);
+    widget->setWindowTitle("" +UserInterface::WINDOW_TITLE);
+    widget->setWindowIcon(QIcon(":/images/coconut2"));
 }
 
 int main(int argc, char *argv[])
@@ -38,20 +39,13 @@ int main(int argc, char *argv[])
 
 
 
-    MainWindow *mw = new MainWindow(client->getSeries());
+    MainWindow *mw = new MainWindow(client);
     mw->show();
     setupUiWindow(mw);
     ui->displaySeries(client->getSeries(), mw);
 
     });
 
-
-    /*
-    VideoPlayer *vp = new VideoPlayer();
-    vp->show();
-    vp->loadEpisode("D:/FinDeuxieme/Projet_P2_SP/Ressources/Serie/Dexter/Saison 1/1_test.mp4");
-    vp->start();
-*/
 
     return app.exec();
 }
