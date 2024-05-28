@@ -30,10 +30,6 @@ private:
     void backToMainWindow();
     Serie* findSerieById(int id);
 
-    QStackedWidget *stackedWidget; // Pour gérer les différentes interfaces
-    QWidget *mainInterface;
-    QWidget *videoInterface;
-
     QWidget *centralWidget;
     QVBoxLayout *mainLayout;
     QScrollArea *scrollArea;

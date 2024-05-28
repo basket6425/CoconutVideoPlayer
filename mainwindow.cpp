@@ -103,7 +103,7 @@ void MainWindow::addSeriesToGrid(int numberOfSeries, QWidget *parentWidget, QGri
         QPushButton *seriesButton = new QPushButton(parentWidget);
         //#c59c7c
         seriesButton->setStyleSheet("QPushButton {border-radius: 5px;}" //background-color: #efeef6;
-                                  "QPushButton:hover { background-color: #ff9a00; }");
+                                    "QPushButton:hover { background-color: #ff9a00; }");
 
         QPixmap pixmap(coverImagePath);
 
@@ -333,19 +333,14 @@ void MainWindow::addEpisodesToGrid(const Season* season, QWidget *parentWidget, 
         gridLayout->addWidget(container, row, col);
 
         connect(episodeButton, &QPushButton::clicked, [this, episode]() {
-            if (!this->isFullScreen()) {
-                savedGeometry = this->geometry(); // Enregistrer la géométrie de la fenêtre actuelle
-            }
+            savedGeometry = this->geometry(); // Enregistrer la géométrie de la fenêtre actuelle
             std::cout << "Mainwindow isFC : " << this->isFullScreen();
             videoPlayer = new VideoPlayer();
-            if (this->isFullScreen()) {
-                std::cout << videoPlayer->isWindowType();
+            if(this->isMaximized()){
+                videoPlayer->showMaximized();
+            } else {
                 videoPlayer->resize(this->size()); // Définir la taille de la fenêtre VideoPlayer
                 videoPlayer->show();
-                //std::cout << "VideoPlayer is FC : " << videoPlayer->isFullScreen();
-            } else {
-                videoPlayer->showFullScreen();
-                std::cout << "VideoPlayer is FC : " << videoPlayer->isFullScreen();
             }
             this->hide();
             connect(videoPlayer, &VideoPlayer::stopPressed, this, &MainWindow::backToMainWindow);
@@ -380,13 +375,18 @@ void MainWindow::backToHome(){
 }
 
 void MainWindow::backToMainWindow() {
-    if (this->isFullScreen()) {
-        this->showFullScreen();
+    savedGeometry = videoPlayer->geometry();
+    if(videoPlayer->isMaximized()){
+        this->showMaximized();
     } else {
-        this->setGeometry(savedGeometry); // Restaurer la géométrie de la fenêtre
-        this->showNormal();
+
+        this->show();
+        this->resize(videoPlayer->size());
     }
-    //this->resize(videoPlayer->size());
+
+    // Restaurer la géométrie de la fenêtre
+    this->setGeometry(savedGeometry);
+
     videoPlayer->close();
     videoPlayer = nullptr;
     delete videoPlayer; // Assure de supprimer le lecteur vidéo pour éviter les fuites de mémoire
@@ -401,5 +401,3 @@ Serie* MainWindow::findSerieById(int id) {
     }
     return nullptr; // Si aucune série n'est trouvée avec cet ID
 }
-
-
