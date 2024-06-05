@@ -1,7 +1,6 @@
 #include "loadingscreen.h"
 #include <QVBoxLayout>
 #include <QFrame>
-
 #include <QTimer>
 
 LoadingScreen::LoadingScreen(QWidget *parent) : QWidget(parent) {

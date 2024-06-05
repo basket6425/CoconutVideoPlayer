@@ -5,13 +5,15 @@
 #include <QString>
 #include <vector>
 #include "serie.h"
+#include <QFile>
+
+static QFile logFile("log.txt");
 
 class Client : public QObject {
     Q_OBJECT
 
 public:
     Client();
-    ~Client();
 
     void connect();
     void disconnect();

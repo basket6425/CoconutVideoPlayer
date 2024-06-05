@@ -4,15 +4,12 @@
 #include <QFile>
 #include <QTextStream>
 #include <iostream>
+#include <QString>
 
 Client::Client() {
     urlConnect = "Not Specified";
     series = {};
     connected = 0;
-}
-
-Client::~Client() {
-
 }
 
 void Client::connect() {
@@ -25,7 +22,13 @@ void Client::connect() {
     } catch (const std::exception& e) {
         std::string message = "Failed to connect to server: ";
         message += e.what();
-        qDebug() << message.c_str();
+
+        if (logFile.open(QIODevice::Append))
+        {
+            QTextStream logStream(&logFile);
+            logStream << "Erreur : " << message.c_str() << "\n";
+            logFile.close();
+        }
     }
 }
 
@@ -47,12 +50,10 @@ void Client::loadSeries() {
     // Récupérer la liste des sous-dossiers (les noms des séries)
     QStringList seriesNames = seriesDir.entryList(QDir::Dirs | QDir::NoDotAndDotDot);
 
-    // Ajouter chaque nom de série à la liste, en ignorant le dossier Cover_Images
     int id = 0;
     for (const QString &seriesName : seriesNames) {
         std::string serieUrl = urlConnect + "/" + seriesName.toStdString();
         QString coverImagePath = QString::fromStdString(serieUrl) + "/coverImage.jpg";
-        std::cout << "image Path : " << (coverImagePath).toStdString() << std::endl;
 
         // Vérifier si le fichier coverImage.jpg existe
         std::string coverImageUrl;
@@ -62,8 +63,6 @@ void Client::loadSeries() {
             coverImageUrl = ":/images/media";  // Chemin par défaut si le fichier n'existe pas
         }
 
-        std::cout << "coverImageUrl : " << coverImageUrl << std::endl;
-
         Serie *serie = new Serie(id, seriesName.toStdString(), serieUrl,coverImageUrl);
         series.push_back(serie);
         qDebug() << "Loaded series:" << seriesName;
@@ -71,7 +70,14 @@ void Client::loadSeries() {
         serie->loadSeasons();
 
     }
-    std::cout << "Fin load Series , total series : " << series.size() << std::endl;
+    std::stringstream message;
+    message <<  "Fin load Series , total series : " << series.size() << std::endl;
+    if (logFile.open(QIODevice::Append))
+    {
+        QTextStream logStream(&logFile);
+        logStream << "Erreur : " << message.str().c_str() << "\n";
+        logFile.close();
+    }
 }
 
 void Client::refresh(std::string url){

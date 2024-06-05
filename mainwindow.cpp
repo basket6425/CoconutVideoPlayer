@@ -9,12 +9,12 @@
 #include <QSlider>
 #include <QScrollBar>
 #include <QGridLayout>
-#include <iostream>
 #include <QDialog>
 #include <QLineEdit>
 #include <QFileDialog>
+#include <QDebug>
 
-MainWindow::MainWindow(Client *client, QWidget *parent) : QMainWindow(parent), series(client->getSeries()) {
+MainWindow::MainWindow(Client *client, QWidget *parent) : QMainWindow(parent), series(client->getSeries()), videoPlayer(nullptr) {
     this->client = client;
     setupUi();
     addSeriesToGrid(series.size(), seriesWidget, gridLayout);
@@ -118,10 +118,8 @@ void MainWindow::addSeriesToGrid(int numberOfSeries, QWidget *parentWidget, QGri
         if (!pixmap.isNull()) {
             seriesButton->setIcon(QIcon(pixmap));
             seriesButton->setIconSize(QSize(236, 138));
-            std::cout << "Image found: " << coverImagePath.toStdString() << std::endl;
         } else {
             seriesButton->setText("Image not found");
-            std::cout << "Image not found: " << coverImagePath.toStdString() << std::endl;
         }
 
         seriesButton->setFixedSize(245, 140);
@@ -285,7 +283,6 @@ void MainWindow::addEpisodesToGrid(const Season* season, QWidget *parentWidget, 
 
             connect(episodeButton, &QPushButton::clicked, [this, episode]() {
                 savedGeometry = this->geometry(); // Enregistrer la géométrie de la fenêtre actuelle
-                std::cout << "Mainwindow isFC : " << this->isFullScreen();
                 videoPlayer = new VideoPlayer();
                 if(this->isMaximized()){
                     videoPlayer->showMaximized();
@@ -314,12 +311,12 @@ void MainWindow::clearGrid(QGridLayout *gridLayout) {
 }
 
 void MainWindow::showSeasons(const Serie* serie){
-    std::cout << "Series clicked: " << serie->getName() << std::endl;
+    qDebug() << "Series clicked: " << serie->getName();
     addSeasonsToGrid(serie, seriesWidget, gridLayout);
 }
 
 void MainWindow::showEpisodes(const Season* season){
-    std::cout << "Series clicked: " << season->getName() << std::endl;
+    qDebug() << "Series clicked: " << season->getName();
     addEpisodesToGrid(season, seriesWidget, gridLayout);
 }
 
@@ -386,23 +383,33 @@ void MainWindow::showSettings(){
 
 
 void MainWindow::backToMainWindow() {
-    savedGeometry = videoPlayer->geometry();
-    if(videoPlayer->isMaximized()){
-        this->showMaximized();
-    } else {
-
-        this->show();
-        this->resize(videoPlayer->size());
-    }
+    qDebug() << "Returning to main window";
+    this->show();
 
     // Restaurer la géométrie de la fenêtre
-    this->setGeometry(savedGeometry);
+    if (this->isFullScreen()) {
+        qDebug() << "Restoring fullscreen mode";
+        this->showFullScreen();
+    } else {
+        qDebug() << "Restoring normal geometry" << savedGeometry;
+        this->setGeometry(savedGeometry);
+    }
 
-    videoPlayer->close();
-    videoPlayer = nullptr;
-    delete videoPlayer; // Assure de supprimer le lecteur vidéo pour éviter les fuites de mémoire
-    this->setVisible(true);
+    if (videoPlayer) {
+        qDebug() << "Stopping video player";
+        videoPlayer->stop();
+        disconnect(videoPlayer, &VideoPlayer::stopPressed, this, &MainWindow::backToMainWindow);
+        videoPlayer->close();
+        videoPlayer->deleteLater();
+        videoPlayer = nullptr;
+    }
+
+    qDebug() << "Returned to main window";
 }
+
+
+
+
 
 Serie* MainWindow::findSerieById(int id) {
     for (Serie* serie : series) {
@@ -425,10 +432,8 @@ QWidget* MainWindow::addReturnButton(QWidget* parentWidget){
     if (!returnPixmap.isNull()) {
         returnButton->setIcon(QIcon(returnPixmap));
         returnButton->setIconSize(QSize(120, 80)); // Ajuster la taille de l'icône
-        std::cout << "Image found: " << returnImagePath.toStdString() << std::endl;
     } else {
         returnButton->setText("Image not found");
-        std::cout << "Image not found: " << returnImagePath.toStdString() << std::endl;
     }
 
     returnButton->setFixedSize(245, 140);
@@ -451,4 +456,3 @@ QWidget* MainWindow::addReturnButton(QWidget* parentWidget){
 
     return returnContainer;
 }
-

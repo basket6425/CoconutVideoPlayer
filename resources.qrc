@@ -9,5 +9,9 @@
         <file alias="return">resources/returnArrow.png</file>
         <file alias="coconut1">resources/coconut_1.png</file>
         <file alias="coconut2">resources/coconut_2.png</file>
+        <file alias="fullscreen">resources/fullscreen.png</file>
+        <file alias="pause">resources/pause.png</file>
+        <file alias="play">resources/play.png</file>
+        <file alias="stop">resources/stop.png</file>
     </qresource>
 </RCC>

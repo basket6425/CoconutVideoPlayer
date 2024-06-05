@@ -28,8 +28,6 @@ int main(int argc, char *argv[])
 
     Client *client = new Client();
     client->connect();
-    std::cout << client->isConnected() << std::endl;
-    //UserInterface::displayAllStructure(client->getSeries());
 
     std::unique_ptr<UserInterface> ui(new UserInterface());
 
