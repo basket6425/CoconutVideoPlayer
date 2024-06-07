@@ -13,9 +13,6 @@
 class UserInterface {
 public:
 
-    static constexpr int MIN_WINDOW_WIDTH = 990;
-    static constexpr int MIN_WINDOW_HEIGTH = 550;
-    static const QString WINDOW_TITLE;
 
     static void displaySeries(const std::vector<Serie*>& series, MainWindow* mainWindow);
     static void displayEpisodes(const std::vector<Episode*>& episodes);

@@ -18,7 +18,6 @@ SOURCES += \
     mainwindow.cpp \
     season.cpp \
     serie.cpp \
-    userinterface.cpp \
     videoplayer.cpp
 
 HEADERS += \
@@ -28,7 +27,6 @@ HEADERS += \
     mainwindow.h \
     season.h \
     serie.h \
-    userinterface.h \
     videoplayer.h
 
 # Default rules for deployment.

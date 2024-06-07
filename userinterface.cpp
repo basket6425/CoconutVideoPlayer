@@ -4,7 +4,7 @@
 #include <QString>
 
 // Initialisation du membre de données statique en dehors de la classe
-const QString UserInterface::WINDOW_TITLE = "Coconut Video Player";
+
 
 void UserInterface::displaySeries(const std::vector<Serie*>& series, MainWindow* mainWindow) {
     for (const Serie* serie : series) {

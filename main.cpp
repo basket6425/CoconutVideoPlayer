@@ -1,8 +1,7 @@
 #include "client.h"
-#include "userinterface.h"
-#include "videoplayer.h"
-
-#include <iostream>
+#include <QWidget>
+#include "loadingscreen.h"
+#include "mainwindow.h"
 #include <QApplication>
 #include <QDir>
 
@@ -10,9 +9,9 @@
 
 void setupUiWindow(QWidget* widget)
 {
-    widget->setMinimumSize(UserInterface::MIN_WINDOW_WIDTH,UserInterface::MIN_WINDOW_HEIGTH);
+    widget->setMinimumSize(Client::MIN_WINDOW_WIDTH,Client::MIN_WINDOW_HEIGTH);
     widget->showMaximized();
-    widget->setWindowTitle("" +UserInterface::WINDOW_TITLE);
+    widget->setWindowTitle(Client::WINDOW_TITLE);
     widget->setWindowIcon(QIcon(":/images/coconut2"));
 }
 
@@ -20,7 +19,6 @@ int main(int argc, char *argv[])
 {
     QApplication app(argc, argv);
 
-    //A paramétrer la fenêtre lors de l'appel dans UserInterface
     LoadingScreen *loadingScreen = new LoadingScreen();
 
     loadingScreen->show();
@@ -29,18 +27,15 @@ int main(int argc, char *argv[])
     Client *client = new Client();
     client->connect();
 
-    std::unique_ptr<UserInterface> ui(new UserInterface());
+    // Laisse l'écran de chargement puis le ferme
+    QTimer::singleShot(1000, loadingScreen, [&](){
 
-    QTimer::singleShot(500, loadingScreen, [&](){
-    // Logique pour fermer l'écran de chargement et montrer la fenêtre principale
     loadingScreen->close();
-
 
 
     MainWindow *mw = new MainWindow(client);
     mw->show();
     setupUiWindow(mw);
-    ui->displaySeries(client->getSeries(), mw);
 
     });
 

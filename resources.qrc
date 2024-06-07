@@ -13,5 +13,7 @@
         <file alias="pause">resources/pause.png</file>
         <file alias="play">resources/play.png</file>
         <file alias="stop">resources/stop.png</file>
+        <file alias="next">resources/next.png</file>
+        <file alias="prev">resources/prev.png</file>
     </qresource>
 </RCC>
