@@ -252,7 +252,7 @@ void VideoPlayer::onStopClicked() {
 // Slot appelé lorsque le bouton plein écran est cliqué
 void VideoPlayer::onFullScreenClicked() {
     if (this->isFullScreen()) {
-        this->showNormal();
+        this->show();
         setGeometry(normalGeometry);
         showControls();
         mouseEventWidget->setGeometry(videoWidget->rect());
