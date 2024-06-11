@@ -1,93 +1,45 @@
 # Groupe 6 - Coconut Video Player
 
 
+#### Description
+Coconut Video Player est une application de lecteur vidéo local conçue pour fournir une interface utilisateur intuitive et une expérience de visionnage fluide. L'application permet aux utilisateurs de naviguer facilement à travers leurs séries, saisons et épisodes stockés localement, avec des fonctionnalités de lecture vidéo essentielles.
 
-## Getting started
+#### Fonctionnalités Principales
+- **Navigation par Séries et Épisodes** : Parcourez vos séries, saisons et épisodes organisés en dossiers.
+- **Lecture Vidéo** : Jouez, mettez en pause, arrêtez et contrôlez le volume de vos vidéos.
+- **Mode Plein Écran** : Regardez vos vidéos en mode plein écran pour une expérience de visionnage immersive.
+- **Contrôles de Navigation** : Boutons pour passer à l'épisode suivant ou précédent.
+- **Affichage des Informations sur les Épisodes** : Affichez le titre de l'épisode actuellement en cours de lecture.
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+#### Prérequis
+- Qt 5.15 ou supérieur
+- C++11 ou supérieur
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+#### Installation
+1. **Clonez le dépôt** :
+   git clone https://gitlab-etu.ing.he-arc.ch/isc/2023-24/niveau-2/2282.1-projet-p2-sp-il/groupe-6-coconut-video-player.git
+   cd coconut-video-player
 
-## Add your files
+2. **Lancement du projet dans Qt Creator** :
+   Lancer le fichier coconut_video_player.pro et Qt Creator se lancera avec le projet
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
+3. **Compiler le projet** :
+   Lors de la phase de programmation, vous pouvez mettre le mode debug ainsi lors du build et de 
+l’exécution de l’application, il sera plus simple de debugger en cas de problème.
 
-```
-cd existing_repo
-git remote add origin https://gitlab-etu.ing.he-arc.ch/isc/2023-24/niveau-2/2282.1-projet-p2-sp-il/groupe-6-coconut-video-player.git
-git branch -M main
-git push -uf origin main
-```
 
-## Integrate with your tools
+#### Structure du Projet
+- `/` : Contient les fichiers source du projet.
+- `/` : Contient les fichiers d'en-tête du projet.
+- `resources/` : Contient les ressources nécessaires comme les icônes et les images.
+- `build/` : Répertoire de build où les fichiers compilés seront générés.
+- `coconut_video_player.exe` : raccourci pour lancer l'exécutable.
 
-- [ ] [Set up project integrations](https://gitlab-etu.ing.he-arc.ch/isc/2023-24/niveau-2/2282.1-projet-p2-sp-il/groupe-6-coconut-video-player/-/settings/integrations)
+#### Utilisation
+1. **Lancer l'application** : Démarrez Coconut Video Player à partir de l'exécutable compilé.
+2. **Navigation** : Utilisez l'interface pour naviguer entre les séries et sélectionner un épisode.
+3. **Lecture Vidéo** : Utilisez les contrôles de lecture pour jouer, mettre en pause ou arrêter la vidéo. Utilisez les boutons précédent et suivant pour naviguer entre les épisodes.
 
-## Collaborate with your team
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
-
-## Test and Deploy
-
-Use the built-in continuous integration in GitLab.
-
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/index.html)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
-
-***
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+#### Crédits
+Développé par Julien Annen dans le cadre du projet P2-SP à l'HE-ARC.
